@@ -2,8 +2,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/statespace-tech/statespace/main/docs/assets/images/header_light.png" />
-    <img src="https://raw.githubusercontent.com/statespace-tech/statespace/main/docs/assets/images/header_dark.png" alt="Statespace" width="375" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/statespace-tech/statespace/main/images/header_light.png" />
+    <img src="https://raw.githubusercontent.com/statespace-tech/statespace/main/images/header_dark.png" alt="Statespace" width="375" />
   </picture>
 </div>
 
@@ -11,11 +11,8 @@
 
 <br>
 
-*Shareable data apps for AI agents*
-
-[![Test Suite](https://github.com/statespace-tech/statespace/actions/workflows/test.yml/badge.svg)](https://github.com/statespace-tech/statespace/actions/workflows/test.yml)
-[![License](https://img.shields.io/badge/license-MIT-007ec6?style=flat-square)](https://github.com/statespace-tech/statespace/blob/main/LICENSE)
-[![crates.io](https://img.shields.io/crates/v/statespace?style=flat-square)](https://crates.io/crates/statespace)
+[![npm](https://img.shields.io/npm/v/statespace?style=flat-square)](https://www.npmjs.com/package/statespace)
+[![License](https://img.shields.io/badge/license-MIT-007ec6?style=flat-square)](LICENSE)
 [![Discord](https://img.shields.io/discord/1323415085011701870?label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square)](https://discord.gg/rRyM7zkZTf)
 [![X](https://img.shields.io/badge/Statespace-black?style=flat-square&logo=x&logoColor=white)](https://x.com/statespace_tech)
 
@@ -25,112 +22,89 @@
 
 **Website: [https://statespace.com](https://statespace.com/)**
 
-**Documentation: [https://docs.statespace.com](https://docs.statespace.com/)**
-
 ---
 
-AI doesn't know your data, but it knows Unix and filesystems. Statespace lets you transform your files and CLI tools into shareable data apps that any agent can discover and use. Build database explorers, share business rules, or document legacy APIs. Once you’ve created an app, deploy and monitor it with our [cloud platform](https://statespace.com/).
+Search Markdown docs indexed from [llms.txt](https://llmstxt.org/) sites. Available as a CLI, SDK, MCP server, and agent skill.
 
 ## Installation
 
 ```bash
-$ curl -fsSL https://statespace.com/install.sh | bash
+npm install statespace
 ```
 
-## Quickstart
+## Query syntax
 
-### 1. Create it
+Plain queries search across all indexed sites:
 
-Run `statespace init` in the current directory:
+```
+mcp server setup
+vector database embeddings
+rate limiting middleware
+oauth2 token refresh
+websocket reconnection strategy
+```
+
+Scope a query to a specific site with `site: query`:
+
+```
+stripe: webhook verification
+supabase: edge functions auth
+aws: s3 presigned urls
+vercel: edge middleware caching
+anthropic: tool use function calling
+```
+
+## CLI
+
+Search indexed documentation from the command line: `npx statespace search <query> [options]`
 
 ```bash
-$ statespace init
+npx statespace search "mcp server setup"
+npx statespace search "stripe: webhook verification" --limit 5
+npx statespace search "redis connection pooling" --limit 10 --offset 3
+npx statespace search "anthropic: tool use function calling" --limit 5 --human
 ```
 
-### 2. Build it
+| Flag           | Short | Default | Max  | Description                           |
+| -------------- | ----- | ------- | ---- | ------------------------------------- |
+| `--limit <n>`  | `-l`  | `10`    | `50` | Max results to return                 |
+| `--offset <n>` | `-o`  | `0`     | —    | Results to skip (for pagination)      |
+| `--human`      | —     | —       | —    | Human-readable output instead of JSON |
 
-Add constrained CLI tools to `README.md` or any other Markdown file:
+## SDK
 
-```yaml
----
-tools:
-  - [grep]
-  - [python, scripts/summarize.py]
-  - [sqlite3, data/app.db, { regex: "^(SELECT|EXPLAIN)\\b.*" }]
----
+Import and call `search()` directly from TypeScript or JavaScript.
 
-# Instructions
-- Only run read-only queries against the database
-- Use `summarize.py` for aggregations and report generation
-- Use `grep` to search across local files and logs
+```typescript
+import { search } from 'statespace';
+
+const results = await search("mcp server setup");
+const results = await search("stripe: webhook verification", { limit: 5 });
+const results = await search("redis connection pooling", { limit: 10, offset: 3 });
 ```
 
-Alternatively, let your coding agent build it out for you:
+## MCP
 
-```bash
-$ claude "Document my database schema and add tools to query it"
-```
-
-### 3. Run it
-
-Run your app locally:
-
-```bash
-$ statespace run --port 8000
-```
-
-Agents and HTTP clients can now read pages and execute tools:
-
-```bash
-# Read a page
-$ curl http://localhost:8000/README.md
-
-# Execute a CLI tool
-$ curl -X POST http://localhost:8000/README.md \
-  -H "Content-Type: application/json" \
-  -d '{"command": ["grep", "-r", "revenue", "."]}'
-```
-
-### 4. Deploy it
-
-Deploy your app to the cloud:
-
-```bash
-$ statespace deploy --name demo
-```
-
-Your app is now live at a public URL:
-
-```bash
-$ curl https://demo.statespace.app/README.md
-```
-
-### 5. Share it
-
-Point any agent at the URL directly:
-
-```bash
-$ claude "Use the API at https://demo.statespace.app to break down revenue by region"
-```
-
-Or wire it up as an MCP server:
+Add to your MCP config to expose a `search` tool to your agents:
 
 ```json
-"mcpServers": {
-  "statespace": {
-    "command": "npx",
-    "args": ["-y", "statespace-mcp", "https://demo.statespace.app"]
+{
+  "mcpServers": {
+    "statespace": {
+      "command": "npx",
+      "args": ["statespace", "mcp"]
+    }
   }
 }
 ```
 
-## Features
+## Agent skill
 
-- 🔌 **Any CLI tool** — `psql`, `sqlite3`, `grep`, `python` — if it runs in a shell, it works
-- 🔒 **Safe by default** — regex constraints mean agents can only run what you explicitly allow
-- 🧠 **Self-describing** — Markdown pages are both the documentation and the interface
-- 📖 **Composable** — split across pages so agents load only what they need and save tokens
-- 🚀 **Shareable** — deploy to a URL, wire up as an MCP server, or share with teammates
+See [SKILL.md](SKILL.md)
+
+## Requirements
+
+Node.js 18+
 
 ## Community & Contributing
 
@@ -140,4 +114,4 @@ Or wire it up as an MCP server:
 
 ## License
 
-This project is licensed under the terms of the MIT license.
+MIT
