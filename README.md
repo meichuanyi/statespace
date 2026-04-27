@@ -11,7 +11,7 @@
 
 <br>
 
-[![npm](https://img.shields.io/npm/v/statespace?style=flat-square)](https://www.npmjs.com/package/statespace)
+[![npm](https://img.shields.io/npm/v/%40statespace-tech%2Fstatespace?style=flat-square)](https://www.npmjs.com/package/@statespace-tech/statespace)
 [![License](https://img.shields.io/badge/license-MIT-007ec6?style=flat-square)](LICENSE)
 [![Discord](https://img.shields.io/discord/1323415085011701870?label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square)](https://discord.gg/rRyM7zkZTf)
 [![X](https://img.shields.io/badge/Statespace-black?style=flat-square&logo=x&logoColor=white)](https://x.com/statespace_tech)
@@ -29,7 +29,7 @@ Search Markdown docs indexed from [llms.txt](https://llmstxt.org/) sites. Availa
 ## Installation
 
 ```bash
-npm install statespace
+npm install @statespace-tech/statespace
 ```
 
 ## Query syntax
@@ -56,13 +56,13 @@ anthropic: tool use function calling
 
 ## CLI
 
-Search indexed documentation from the command line: `npx statespace search <query> [options]`
+Search indexed documentation from the command line: `npx @statespace-tech/statespace search <query> [options]`
 
 ```bash
-npx statespace search "mcp server setup"
-npx statespace search "stripe: webhook verification" --limit 5
-npx statespace search "redis connection pooling" --limit 10 --offset 3
-npx statespace search "anthropic: tool use function calling" --limit 5 --human
+npx @statespace-tech/statespace search "mcp server setup"
+npx @statespace-tech/statespace search "stripe: webhook verification" --limit 5
+npx @statespace-tech/statespace search "redis connection pooling" --limit 10 --offset 3
+npx @statespace-tech/statespace search "anthropic: tool use function calling" --limit 5 --human
 ```
 
 | Flag           | Short | Default | Max  | Description                           |
@@ -76,7 +76,7 @@ npx statespace search "anthropic: tool use function calling" --limit 5 --human
 Import and call `search()` directly from TypeScript or JavaScript.
 
 ```typescript
-import { search } from 'statespace';
+import { search } from '@statespace-tech/statespace';
 
 const results = await search("mcp server setup");
 const results = await search("stripe: webhook verification", { limit: 5 });
@@ -92,7 +92,7 @@ Add to your MCP config to expose a `search` tool to your agents:
   "mcpServers": {
     "statespace": {
       "command": "npx",
-      "args": ["statespace", "mcp"]
+      "args": ["@statespace-tech/statespace", "mcp"]
     }
   }
 }
