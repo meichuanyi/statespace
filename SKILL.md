@@ -37,7 +37,7 @@ Search indexed documentation from the command line: `npx @statespace-tech/states
 npx @statespace-tech/statespace search "mcp server setup"
 npx @statespace-tech/statespace search "stripe: webhook verification" --limit 5
 npx @statespace-tech/statespace search "redis connection pooling" --limit 10 --offset 3
-npx @statespace-tech/statespace search "anthropic: tool use function calling" --limit 5 --human
+npx @statespace-tech/statespace search "anthropic: tool function calling" --limit 5 --human
 ```
 
 | Flag              | Short | Default | Max  | Description                            |
