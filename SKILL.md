@@ -24,9 +24,9 @@ Scope a query to a specific site with `site: query`:
 ```
 stripe: webhook verification
 supabase: edge functions auth
-aws: s3 presigned urls
 vercel: edge middleware caching
-anthropic: tool use function calling
+mistral.ai: function calling               # match by domain
+docs.aws.amazon.com: s3 presigned urls     # match by subdomain
 ```
 
 ## CLI
