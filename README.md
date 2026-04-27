@@ -11,7 +11,8 @@
 
 <br>
 
-[![npm](https://img.shields.io/npm/v/%40statespace-tech%2Fstatespace?style=flat-square)](https://www.npmjs.com/package/@statespace-tech/statespace)
+[![CI](https://github.com/statespace-tech/statespace/actions/workflows/ci.yml/badge.svg)](https://github.com/statespace-tech/statespace/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/%40statespace-tech%2Fstatespace?style=flat-square&color=CB3837)](https://www.npmjs.com/package/@statespace-tech/statespace)
 [![License](https://img.shields.io/badge/license-MIT-007ec6?style=flat-square)](LICENSE)
 [![Discord](https://img.shields.io/discord/1323415085011701870?label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square)](https://discord.gg/rRyM7zkZTf)
 [![X](https://img.shields.io/badge/Statespace-black?style=flat-square&logo=x&logoColor=white)](https://x.com/statespace_tech)
