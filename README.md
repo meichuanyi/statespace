@@ -25,7 +25,7 @@
 
 ---
 
-Search Markdown docs indexed from [llms.txt](https://llmstxt.org/) sites. Available as a CLI, SDK, MCP server, and agent skill.
+Search Markdown and .txt pages from [llms.txt](https://llmstxt.org/) sites. Available as a CLI, SDK, MCP server, and agent skill.
 
 ## Installation
 
@@ -35,7 +35,7 @@ npm install @statespace-tech/statespace
 
 ## Query syntax
 
-Plain queries search across all indexed sites:
+Plain queries search across all sites:
 
 ```
 mcp server setup
@@ -55,9 +55,17 @@ mistral.ai: function calling               # match by domain
 docs.aws.amazon.com: s3 presigned urls     # match by subdomain
 ```
 
+Use quotes for exact phrase matching:
+
+```
+"context window limit"
+vector database "semantic search"
+stripe: "webhook signature verification"
+```
+
 ## CLI
 
-Search indexed documentation from the command line: `npx @statespace-tech/statespace search <query> [options]`
+Search documentation from the command line: `npx @statespace-tech/statespace search <query> [options]`
 
 ```bash
 npx @statespace-tech/statespace search "mcp server setup"

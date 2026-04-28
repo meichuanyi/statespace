@@ -1,15 +1,15 @@
 ---
 name: statespace
-description: Search sites and technical docs indexed from llms.txt sites with Statespace.
+description: Search developer docs, APIs, and technical pages from across the web.
 ---
 
 # Statespace Search Skill
 
-Statespace searches Markdown and .txt pages indexed from [llms.txt](https://llmstxt.org/) sites.
+Statespace searches Markdown and .txt pages from [llms.txt](https://llmstxt.org/) sites.
 
 ## Query syntax
 
-Plain queries search across all indexed sites:
+Plain queries search across all sites:
 
 ```
 mcp server setup
@@ -29,9 +29,17 @@ mistral.ai: function calling               # match by domain
 docs.aws.amazon.com: s3 presigned urls     # match by subdomain
 ```
 
+Use quotes for exact phrase matching:
+
+```
+"context window limit"
+vector database "semantic search"
+stripe: "webhook signature verification"
+```
+
 ## CLI
 
-Search indexed documentation from the command line: `npx @statespace-tech/statespace search <query> [options]`
+Search llms.txt pages from the command line: `npx @statespace-tech/statespace search <query> [options]`
 
 ```bash
 npx @statespace-tech/statespace search "mcp server setup"

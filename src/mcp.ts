@@ -17,14 +17,22 @@ function buildServer(baseUrl: string): Server {
       {
         name: "search",
         description:
-          "Search documentation indexed from llms.txt sites. " +
-          "Use plain queries to search all pages, or 'site: query' syntax to match a site by name and search within it (e.g. 'supabase: edge functions').",
+          "Search Markdown and .txt pages from llms.txt sites.\n\n" +
+          "Query syntax:\n" +
+          "- Plain query: searches across all sites\n" +
+          "  e.g. 'mcp server setup', 'oauth2 token refresh', 'rate limiting middleware'\n" +
+          "- Site-scoped ('site: query'): searches within a specific site matched by name or domain\n" +
+          "  e.g. 'stripe: webhook verification', 'mistral.ai: function calling', 'docs.aws.amazon.com: s3 presigned urls'\n" +
+          "- Exact phrase (quotes): requires the phrase to appear verbatim\n" +
+          "  e.g. '\"context window limit\"', 'vector database \"semantic search\"', 'stripe: \"webhook signature verification\"'\n\n" +
+          "Use site, title, and snippet in results to judge relevance. Fetch the url to read the full page.",
         inputSchema: {
           type: "object" as const,
           properties: {
             q: {
               type: "string",
-              description: "Search query. Use 'site: query' syntax to target a specific site.",
+              description:
+                "Search query. Supports plain queries, 'site: query' for site-scoped search, and quoted phrases for exact matches.",
             },
             limit: {
               type: "integer",
