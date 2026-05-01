@@ -7,6 +7,11 @@ description: Search developer docs, APIs, and technical pages from across the we
 
 Statespace searches Markdown and .txt pages from [llms.txt](https://llmstxt.org/) sites.
 
+**Agent guidance:**
+- Use the default limit (10) unless there's a clear reason to fetch more
+- Prefer scoped queries (`site: query`) when the target site is known
+- Never use `--human` — always parse JSON output
+
 ## Query syntax
 
 Plain queries search across all sites:
