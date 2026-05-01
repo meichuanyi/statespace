@@ -1,6 +1,6 @@
 {
   "name": "@statespace-tech/statespace",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "CLI, SDK, and MCP server for searching llms.txt documentation sites",
   "type": "module",
   "license": "MIT",
