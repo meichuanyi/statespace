@@ -115,6 +115,63 @@ See [SKILL.md](SKILL.md)
 
 Node.js 18+
 
+## FAQ
+
+### What is Statespace?
+
+Statespace is a search tool for [llms.txt](https://llmstxt.org/) sites. It enables searching across Markdown and .txt documentation pages from multiple sites, available as CLI, SDK, MCP server, and agent skill.
+
+### What is llms.txt?
+
+llms.txt is a standardized format for making documentation accessible to LLMs. Sites that implement llms.txt expose their content in a structured way that can be efficiently searched and consumed by AI agents.
+
+### How does Statespace search work?
+
+Statespace indexes documentation from llms.txt-enabled sites and provides:
+- Plain queries across all indexed sites
+- Site-scoped queries (`site: query` syntax)
+- Exact phrase matching with quotes
+- Pagination with `--limit` and `--offset` flags
+
+### What are the key features?
+
+| Feature | Description |
+|---------|-------------|
+| CLI | Command-line search with `npx @statespace-tech/statespace search` |
+| SDK | TypeScript/JavaScript API with `search()` function |
+| MCP Server | Model Context Protocol integration for AI agents |
+| Agent Skill | Built-in skill for agent workflows |
+| Query Syntax | Plain, site-scoped, and exact phrase matching |
+| Pagination | Limit and offset for result control |
+
+### How do I use Statespace with MCP clients?
+
+Add to your MCP config:
+```json
+{
+  "mcpServers": {
+    "statespace": {
+      "command": "npx",
+      "args": ["@statespace-tech/statespace", "mcp"]
+    }
+  }
+}
+```
+Works with Claude Desktop, Cursor, VS Code MCP, and other MCP-compatible clients.
+
+### What sites are indexed?
+
+Statespace searches across all sites that implement llms.txt. You can scope queries to specific sites using `site:` prefix:
+- `stripe:` for Stripe docs
+- `supabase:` for Supabase docs
+- `vercel:` for Vercel docs
+- `mistral.ai:` for Mistral docs
+- `docs.aws.amazon.com:` for AWS docs
+
+### How do I contribute?
+
+See the [Community & Contributing](#community--contributing) section for ways to get involved.
+
 ## Community & Contributing
 
 - **Discord**: Join our [community server](https://discord.gg/rRyM7zkZTf) for real-time help and discussions
